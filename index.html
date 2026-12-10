@@ -1,465 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAUMYA JAIN ~~ CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-light: #818cf8;
-            --secondary: #ec4899;
-            --accent: #10b981;
-            --gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
-            --gradient-badge: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.15));
-            --bg: #0b0f19;
-            --surface: #111827;
-            --surface-card: #1f2937;
-            --text: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-glow: rgba(99, 102, 241, 0.3);
-            --radius-lg: 20px;
-            --radius-md: 12px;
-            --radius-full: 9999px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 3rem 1.5rem;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-image:
-                radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.18) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(219, 39, 119, 0.15) 0%, transparent 45%);
-        }
-
-        .resume-card {
-            max-width: 920px;
-            width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
-            overflow: hidden;
-            backdrop-filter: blur(16px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .resume-card:hover {
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.18);
-        }
-
-        /* Header Design */
-        header {
-            background: var(--gradient-hero);
-            color: white;
-            padding: 3.5rem 3rem 3rem 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 350px;
-            height: 350px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            filter: blur(40px);
-            pointer-events: none;
-        }
-
-        .header-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.75rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        header .title {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-            margin-top: 0.4rem;
-            letter-spacing: 0.02em;
-        }
-
-        .contact-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.75rem;
-            font-size: 0.9rem;
-        }
-
-        .contact-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 0.45rem 1rem;
-            border-radius: var(--radius-full);
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.25s ease;
-        }
-
-        .contact-item:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .contact-item svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
-        }
-
-        /* Grid Layout */
-        .grid {
-            display: grid;
-            grid-template-columns: 1.8fr 1fr;
-            gap: 3rem;
-            padding: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .grid {
-                grid-template-columns: 1fr;
-                padding: 2rem;
-                gap: 2rem;
-            }
-
-            header {
-                padding: 2.5rem 2rem;
-            }
-
-            header h1 {
-                font-size: 2.1rem;
-            }
-        }
-
-        /* Section Headings */
-        h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary-light);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        h2 svg {
-            width: 20px;
-            height: 20px;
-            stroke: var(--primary-light);
-        }
-
-        h2::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--border-glow), transparent);
-            margin-left: 0.5rem;
-        }
-
-        /* Experience Card / Timeline */
-        .timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 1.75rem;
-            position: relative;
-        }
-
-        .job {
-            background: var(--surface-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem;
-            border-radius: var(--radius-md);
-            transition: all 0.25s ease;
-            position: relative;
-        }
-
-        .job:hover {
-            border-color: var(--border-glow);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .company {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--text);
-        }
-
-        .date {
-            font-size: 0.8rem;
-            color: var(--primary-light);
-            background: rgba(99, 102, 241, 0.12);
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            padding: 0.2rem 0.6rem;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-        }
-
-        .role {
-            color: var(--secondary);
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin: 0.25rem 0 0.8rem 0;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        ul li {
-            position: relative;
-            padding-left: 1.3rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.925rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        ul li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.55rem;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--secondary);
-        }
-
-        /* Skill Badges */
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-        }
-
-        .badge {
-            background: var(--gradient-badge);
-            color: #e0e7ff;
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.45rem 0.9rem;
-            border-radius: var(--radius-full);
-            transition: all 0.25s ease;
-            cursor: default;
-        }
-
-        .badge:hover {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.3));
-            border-color: var(--secondary);
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
-            color: #ffffff;
-        }
-
-        /* Sidebar Content */
-        .sidebar-section {
-            background: var(--surface-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem;
-            border-radius: var(--radius-md);
-            margin-bottom: 1.75rem;
-            transition: border 0.25s ease;
-        }
-
-        .sidebar-section:hover {
-            border-color: var(--border-glow);
-        }
-
-        .sidebar-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .edu-degree {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text);
-        }
-
-        .edu-school {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin-top: 0.25rem;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saumy Jain | Resume</title>
+<meta name="description" content="Saumy Jain, developer and project builder based in Mumbai. Explore practical web tools, software prototypes, interactive demos and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a73e8;--ink:#111;--muted:#555;--serif:'Merriweather',Georgia,'DejaVu Serif',serif;--sans:'Open Sans',Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9ecef}
+body{font:10px/1.5 var(--sans);color:var(--ink)}
+.page{width:794px;min-height:1123px;margin:0 auto;background:#fff;padding:50px 56px 40px;position:relative}
+.top{display:grid;grid-template-columns:1fr 190px;gap:28px;align-items:start;margin-bottom:34px}
+h1{font:700 38px/1.1 var(--serif);margin:6px 0 10px;letter-spacing:-.5px}
+.tagline{font:400 9px/1.5 var(--serif);color:#222}
+.addr{font-size:9px;line-height:1.55;color:#222;padding-top:4px}
+.addr a{color:inherit;text-decoration:none}.addr b{display:block;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 168px;gap:34px}
+h2{font:700 8px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
+.sec{margin-bottom:30px}
+.item{margin-bottom:17px}
+.item h3{font:700 11px/1.4 var(--serif);margin:0}
+.item h3 span{font-weight:400}
+.item h3 i{font-weight:400;font-style:italic}
+.date{font-size:7.4px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:1px 0 2px}
+.item p{margin:0;font:400 9.4px/1.6 var(--serif);color:#222}
+.side p,.side li{font:400 9.4px/1.6 var(--serif);color:#222;margin:0 0 6px}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{color:inherit;text-decoration:none}
+.side b{font-weight:700}
+.todo{color:var(--muted);font-style:italic}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}.page{margin:0;width:210mm;min-height:297mm}}
+/* Adapt the supplied A4 layout for smaller screens without changing print. */
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media screen{
+  .addr a,.side a{overflow-wrap:anywhere}
+}
+@media screen and (max-width:793px){
+  .page{width:100%;min-height:100vh;padding:32px 24px}
+  .top{grid-template-columns:1fr;gap:14px;margin-bottom:30px}
+  h1{font-size:34px}
+  .tagline,.addr{font-size:12px}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  h2{font-size:11px}
+  .item h3{font-size:14px}
+  .date{font-size:10px}
+  .item p,.side p,.side li{font-size:13px}
+  .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media screen and (max-width:400px){.side{grid-template-columns:1fr;gap:0}}
+</style>
 </head>
-
 <body>
+<main class="page">
+  <header class="top">
+    <div>
+      <h1>Saumy Jain</h1>
+      <div class="tagline">Developer &amp; project builder. Practical web tools, software prototypes and interactive demos, taken from idea to working product.</div>
+    </div>
+    <div class="addr">
+      Mumbai, India<br>
+      <a href="https://github.com/Saumya2217/">github.com/Saumya2217</a>
+      <b><a href="mailto:jainsaumya22107@gmail.com">jainsaumya22107@gmail.com</a></b>
+    </div>
+  </header>
 
-    <main class="resume-card">
-        <header>
-            <div class="header-content">
-                <h1>Saumya Jain</h1>
-                <div class="title">React & Frontend Developer</div>
-                <div class="contact-bar">
-                    <span class="contact-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                        </svg>
-                        India
-                    </span>
-                    <a href="mailto:saumy.jain@sakec.ac.in" class="contact-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                        </svg>
-                        saumy.jain@sakec.ac.in
-                    </a>
-                    <a href="#" class="contact-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-0.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.6a1.6 1.6 0 1 0 1.6 1.6 1.61 1.61 0 0 0-1.6-1.6z" />
-                        </svg>
-                        linkedin.com/in/saumyajain
-                    </a>
-                    <a href="https://github.com/Saumya2217" class="contact-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-                        </svg>
-                        github.com/Saumya2217
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <div class="grid">
-            <!-- Main Column -->
-            <section class="timeline">
-                <h2>
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M22 7H2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7z"></path>
-                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-                    </svg>
-                    Experience
-                </h2>
-
-                <div class="job">
-                    <div class="job-header">
-                        <span class="company">React Development Projects</span>
-                        <span class="date">2026 – Present</span>
-                    </div>
-                    <div class="role">Frontend Developer</div>
-                    <ul>
-                        <li>Engineered interactive web applications using React.js and modern JavaScript standards.</li>
-                        <li>Built reusable, modular UI components and integrated dynamic REST APIs for seamless user
-                            experiences.</li>
-                        <li>Built an online portal for registering complains and threats in every area. </li>
-                        <li>Building an app for tracking womens' health and period.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <span class="company">Web Development Solutions</span>
-                        <span class="date">2025 – 2029</span>
-                    </div>
-                    <div class="role">UI / Web Developer</div>
-                    <ul>
-                        <li>Designed and launched responsive client websites that boosted user engagement and sales.
-                        </li>
-                        <li>Collaborated with design teams to translate UI/UX wireframes into pixel-perfect code.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Sidebar Column -->
-            <aside>
-                <section class="sidebar-section">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                        Skills
-                    </h2>
-                    <div class="badges">
-                        <span class="badge">React.js</span>
-                        <span class="badge">JavaScript</span>
-                        <span class="badge">HTML5/CSS3</span>
-                        <span class="badge">C/c++</span>
-                        <span class="badge">REST APIs</span>
-                        <span class="badge">learning Full Stack</span>
-                        <span class="badge">Git & GitHub</span>
-                        <span class="badge">Responsive Design</span>
-                    </div>
-                </section>
-
-                <section class="sidebar-section">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                        </svg>
-                        Education
-                    </h2>
-                    <div class="edu-item">
-                        <div class="edu-degree">B.Tech Computer Science & Engineering</div>
-                        <div class="edu-school">SAKEC • 2025 – 2029</div>
-                    </div>
-                </section>
-            </aside>
+  <div class="cols">
+    <div>
+      <section class="sec">
+        <h2>Experience</h2>
+        <div class="item">
+          <h3>Kliq, Mumbai <span>&mdash;</span> <i>Co-founder</i></h3>
+          <div class="date">Ongoing</div>
+          <p>NFC venture putting tap tags into charms, business cards and student cards that open a website or digital portfolio. Building the Make It Kliq site to showcase our projects.</p>
         </div>
-    </main>
+        <div class="item">
+          <h3>OracleX, Smart India Hackathon 2026 <span>&mdash;</span> <i>Team leader</i></h3>
+          <div class="date">In progress</div>
+          <p>Building a sovereign, on-premise AI workbench that answers company questions from internal documents, cites the source page, and avoids guessing when information is missing. React + Vite frontend, FastAPI backend.</p>
+        </div>
+        <div class="item">
+          <h3>Strength in Her <span>&mdash;</span> <i>Women&rsquo;s wellness app</i></h3>
+          <div class="date">Team project</div>
+          <p>Women&rsquo;s health and lifestyle app with cycle-adaptive workouts and nutrition built around Indian home-kitchen food, and personalisation by age band. Built in React.</p>
+        </div>
+        <div class="item">
+          <h3>BNJ Real Estate, South Mumbai <span>&mdash;</span> <i>Web developer</i></h3>
+          <div class="date">In progress</div>
+          <p>Creating a clean website for a property firm, with area information and a direct enquiry path to its brokers.</p>
+        </div>
+      </section>
 
+      <section class="sec">
+        <h2>Education</h2>
+        <div class="item">
+          <h3>Shah &amp; Anchor Kutchhi Engineering College, Mumbai <span>&mdash;</span> <i>B.Tech, Computer Engineering</i></h3>
+          <div class="date">University of Mumbai</div>
+        </div>
+        <div class="item">
+          <h3>Wilson College, Mumbai <span>&mdash;</span> <i>Class XI&ndash;XII, Science (PCM)</i></h3>
+          <div class="date">Junior college</div>
+        </div>
+        <div class="item">
+          <h3>The Scholar High School, Colaba <span>&mdash;</span> <i>Schooling</i></h3>
+          <div class="date">Mumbai</div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>Projects</h2>
+        <div class="item">
+          <h3>SafeRoute <span>&mdash;</span> <i>Neighbourhood safety index</i></h3>
+          <p>Designed a concept that grades neighbourhood safety using street lighting, footpaths, emergency response and community reports.</p>
+        </div>
+        <div class="item">
+          <h3>CPU Scheduling Simulator <span>&mdash;</span> <i>Live demo</i></h3>
+          <p>Interactive tool that compares CPU scheduling methods and visualises how tasks are selected.</p>
+        </div>
+        <div class="item">
+          <h3>FocusDesk <span>&mdash;</span> <i>Smart study desk prototype</i></h3>
+          <p>Study desk concept with posture, lighting and noise reminders, a focus timer and session scoring, plus an interactive 3D browser demo.</p>
+        </div>
+        <div class="item">
+          <h3>Other builds <span>&mdash;</span> <i>Software and hardware</i></h3>
+          <p>Disk scheduling simulator, inventory system, e-waste collection system, automatic plant watering and an emergency vehicle signal concept.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="sec">
+        <h2>Skills</h2>
+        <ul>
+          <li>Web development</li>
+          <li>Software prototyping</li>
+          <li>Interactive demos</li>
+          <li>Problem solving</li>
+          <li>Project planning</li>
+          <li>Product thinking</li>
+        </ul>
+      </section>
+      <section class="sec">
+        <h2>Interests</h2>
+        <p>Useful digital products, emerging technology, human-centred design and turning complex ideas into approachable tools.</p>
+      </section>
+      <section class="sec">
+        <h2>Links</h2>
+        <p><b>GitHub</b><br><a href="https://github.com/Saumya2217/">github.com/Saumya2217</a></p>
+        <p><b>CPU Scheduling Simulator</b><br><a href="https://cpu-scheduling-simulator-bay.vercel.app">cpu-scheduling-simulator-bay.vercel.app</a></p>
+        <p><b>FocusDesk 3D demo</b><br><a href="https://focusdesk-five.vercel.app/">focusdesk-five.vercel.app</a></p>
+      </section>
+    </aside>
+  </div>
+</main>
 </body>
-
 </html>
