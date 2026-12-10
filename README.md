@@ -9,6 +9,8 @@ Developer and project builder based in Mumbai, India. I build practical web tool
 - Team leader for **OracleX**, an AI document workbench being developed for Smart India Hackathon 2026.
 - Working on web development for **BNJ Real Estate**, South Mumbai.
 
+[Browse all public repositories by category](PROJECTS.md).
+
 ## Selected work
 
 | Project | What it explores | Links |
